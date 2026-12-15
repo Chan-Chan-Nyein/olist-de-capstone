@@ -61,7 +61,7 @@ with Product_revenue as (
 	group by 1
 )
 select 
-	coalesce(ct.product_category_name_english ,ct.product_category_name ) as Category ,
+	coalesce(ct.product_category_name_english ,p.product_category_name ) as Category ,
 	sum(PR.revenue ) as Total_revenue
 from raw.products p --revenue product - 32951
 left join Product_revenue PR on pr.product_id = p.product_id
